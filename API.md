@@ -1,0 +1,297 @@
+# `DocuSync (Google Docs clone) Project`
+
+## Database Schema Design
+
+![DB Schema]()
+
+
+## API Documentation
+
+## USER AUTHENTICATION/AUTHORIZATION
+
+### All endpoints that require authentication
+
+All endpoints that require a current user to be logged in.
+
+- Request: endpoints that require authentication
+- Error Response: Require authentication
+
+  - Status Code: 401
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+### All endpoints that require proper authorization
+
+All endpoints that require the current user to have the
+correct role(s) or permission(s).
+
+- Request: endpoints that require proper authorization
+- Error Response: Require proper authorization
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Get the Current User
+
+Returns the information about the current user that is logged in.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/auth
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "full_name": "Demo User",
+      "email": "demo_user@email.com",
+    }
+    ```
+
+### Log In a User
+
+Logs in a current user with valid credentials and returns the current user's
+information.
+
+- Require Authentication: false
+- Request
+
+  - Method: POST
+  - URL: /api/auth/login
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    - Credential can be email or username
+
+    ```json
+    {
+      "credential": "demo_user@email.com",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "full_name": "Demo User",
+      "email": "demo_user@email.com",
+    }
+    ```
+
+- Error Response: Invalid credentials
+
+  - Status Code: 401
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "credential": "Username or Email is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Log Out a User
+
+Logs out a current user and returns successful message.
+
+- Require Authentication: true
+- Request
+
+  - Method: DELETE
+  - URL: /api/session/logout
+  - Headers:
+    - Content-Type: application/json
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body
+
+    ```json
+    {
+      "message": "Successfully logged out"
+    }
+    ```
+
+- Error Response
+
+  - No current user logged in
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "No user currently logged in"
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+- Require Authentication: false
+- Request
+
+  - Method: POST
+  - URL: /api/users/signup
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "full_name": "Demo User",
+      "email": "demo_user@email.com",
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "full_name": "Demo User",
+      "email": "demo_user@email.com"
+    }
+    ```
+
+- Error response: User already exists with the specified email or username
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "errors": {
+        "email": "User with that email already exists",
+      }
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Invalid email",
+        "fullName": "Name is required",
+        "password": "Password has to be between 6 - 15 characters with no special characters"
+      }
+    }
+    ```
+
+## Documents
+
+### Get all Documents
+
+Returns all documents.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/documents
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Posts": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "preview_media": {
+            "url": "image url",
+          },
+          "num_of_media": 1
+        },
+        {
+          "id": 2,
+          "user_id": 2,
+          "preview_media": {
+            "url": "video url",
+          },
+          "num_of_media": 1
+        }
+      ]
+    }
+    ```
