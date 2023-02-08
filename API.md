@@ -275,14 +275,14 @@ Returns all documents.
 
     ```json
     {
-      "Posts": [
+      "Documents": [
         {
           "id": 1,
-          "user_id": 1,
-          "preview_media": {
-            "url": "image url",
-          },
-          "num_of_media": 1
+          "name": "Document Name",
+          "text": "long HTML string",
+          "thumbnail": "image URL",
+          "last_edited: "date",
+
         },
         {
           "id": 2,
