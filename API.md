@@ -281,16 +281,91 @@ Returns all documents.
           "name": "Document Name",
           "text": "long HTML string",
           "thumbnail": "image URL",
-          "last_edited: "date",
+          "last_edited": "date",
+          "created_at": "date",
+          "owner_id": 1
+        }
+      ]
+    }
+    ```
 
-        },
+### Get Document Detail
+
+Return the details of a Document by Id.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/documents/:documentId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Documents": {
+          "id": 1,
+          "name": "Document Name",
+          "text": "long HTML string",
+          "thumbnail": "image URL",
+          "last_edited": "date",
+          "created_at": "date",
+          "owner": {
+              "id": 1,
+              "full_name": "demo user",
+              "email": "test@email.com",
+              "color": "#FFFFFF"
+           },
+          "users": [<User>],
+          "comments": [<Comments>],
+          "messages": [<Messages>]
+        }
+    }
+    ```
+
+### Create a Document
+
+Create and return a new document.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/documents
+  - Body: 
+
+    ```json
+    {
+      "name" : "document name",
+      "thumbnail" : "image URL",
+      "text": "document text"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Documents": [
         {
-          "id": 2,
-          "user_id": 2,
-          "preview_media": {
-            "url": "video url",
-          },
-          "num_of_media": 1
+          "id": 1,
+          "name": "Document Name",
+          "text": "long HTML string",
+          "thumbnail": "image URL",
+          "last_edited": "date",
+          "created_at": "date",
+          "owner_id": 1
         }
       ]
     }
